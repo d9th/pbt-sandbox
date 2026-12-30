@@ -21,9 +21,8 @@ const sortedNumbers = fc.array(fc.integer()).map((xs) => xs.sort((a, b) => a - b
 
 // 独立に整数を生成するだけでは、配列内の値を探すケースが少なくなる。
 const searchCase = sortedNumbers.chain((sorted) => {
-  const target = sorted.length === 0
-    ? fc.integer()
-    : fc.oneof(fc.integer(), fc.constantFrom(...sorted));
+  const target =
+    sorted.length === 0 ? fc.integer() : fc.oneof(fc.integer(), fc.constantFrom(...sorted));
   return fc.record({ sorted: fc.constant(sorted), target });
 });
 
