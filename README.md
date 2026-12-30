@@ -1,5 +1,7 @@
 # pbt-sandbox
 
+[![CI（main）](https://github.com/d9th/pbt-sandbox/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/d9th/pbt-sandbox/actions/workflows/ci.yml)
+
 TypeScript（strict モード、ESM）と Vitest、fast-check、@fast-check/vitest を使って、プロパティベーステストを学ぶプロジェクトです。
 
 ## はじめ方
@@ -16,6 +18,18 @@ npm test
 | `npm test` | テストを一度実行して終了します。 |
 | `npm run test:watch` | ファイルの変更を監視してテストを再実行します。終了するには `q` を押します。 |
 | `npm run typecheck` | JavaScript を出力せずに型をチェックします。 |
+
+## GitHub Actions による自動検証（CI）
+
+PR を作成・再オープンしたとき、PR にコミットを追加したとき、または `main` にプッシュしたときに、[CI ワークフロー](.github/workflows/ci.yml) が実行されます。冒頭のバッジは `main` へのプッシュ時の結果を示します。
+
+Ubuntu、Windows、macOS の各環境で Node.js 24 を使い、次の順に検証します。
+
+1. `npm ci` で `package-lock.json` に従って依存関係をインストールします。
+2. `npm run typecheck` で TypeScript の型をチェックします。
+3. `npm test` でプロパティベーステストを実行します。
+
+OS ごとに必要なパッケージが異なるため、3 つの環境で同じ手順を実行します。npm がダウンロードしたファイルをキャッシュし、`node_modules` は毎回作り直します。
 
 ## 整数の加算で可換性を確かめる
 
