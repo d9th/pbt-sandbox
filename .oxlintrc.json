@@ -1,0 +1,6 @@
+{
+  "plugins": ["unicorn", "typescript", "oxc", "vitest"],
+  "rules": {
+    "vitest/no-standalone-expect": ["warn", { "additionalTestBlockFunctions": ["test.prop"] }]
+  }
+}
